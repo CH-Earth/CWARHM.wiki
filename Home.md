@@ -7,7 +7,7 @@ Content:
 - [SUMMA initial conditions](#make-a-summa-initial-conditions-file)
 - [Calibrate SUMMA](#connect-summa-to-a-calibration-algorithm)
 - [Parallelizing SUMMA](#parallelize-summa-model-runs)
-- [Merge parallelized SUMMA outputs](#merge-multi-summa-outputs-into-a-single-file)
+- [Merge parallelized SUMMA outputs](#merge-multiple-summa-outputs-into-a-single-file)
 - [Parallelizing mizuRoute](#parallelize-mizuroute-model-runs)
 
 <br></br>
