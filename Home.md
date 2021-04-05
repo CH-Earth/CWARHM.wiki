@@ -79,8 +79,7 @@ offset=$SLURM_ARRAY_TASK_ID
 gruStart=$(( 1 + gruCount*(offset-1) ))
 
 # Check that we don't specify too many basins
-if [ $(( gruStart+gruCount )) -gt $gruMax ]
-then
+if [ $(( gruStart+gruCount )) -gt $gruMax ]; then
  gruCount=$(( gruMax-gruStart+1 ))
 fi
 
