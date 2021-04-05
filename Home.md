@@ -56,11 +56,39 @@ summa.exe -g 50 50 -m path/to/filemanager.txt
 Starts the SUMMA run at GRU 50 and runs 50 GRUs, ending with GRU 100.
 
 
-Parallelizing such runs on a High Performance Computing cluster can look as follows (SLURM example):
+Parallelizing such runs on a High Performance Computing cluster can look as follows (SLURM example). Submit a job with the `--array` option (technically these arrays are 0-indexed but starting them from 1 may be easier to conceptualize):
 
 ```
-to be added
+sbatch --array=1-10 run_summa.sh
 ```
+Inside the `run_summa.sh` script, use the `$SLURM_ARRAY_TASK_ID` variable to set which GRUs to run:
+
+```
+#!/bin/bash
+#SBATCH --ntasks=1
+# ... more SBATCH stuff if needed
+
+# Define the GRU settings
+gruMax=198 # Total number of GRUs in the domain
+gruCount=20 # Number of GRUs per chunk
+
+# Get the array ID for further use
+offset=$SLURM_ARRAY_TASK_ID 
+
+# Start at 1 for array ID 1, 21 for array ID 2, etc
+gruStart=$(( 1 + gruCount*(offset-1) ))
+
+# Check that we don't specify too many basins
+if [ $(( gruStart+gruCount )) -gt $gruMax ]
+then
+ gruCount=$(( gruMax-gruStart+1 ))
+fi
+
+# Run SUMMA
+summa.exe -g $gruStart $gruCount -m /path/to/filemanager.txt 
+```
+
+
 
 <br></br>
 ### Merge multiple SUMMA outputs into a single file
