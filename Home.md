@@ -7,6 +7,7 @@ Content:
 - [SUMMA initial conditions](#make-a-summa-initial-conditions-file)
 - [Calibrate SUMMA](#connect-summa-to-a-calibration-algorithm)
 - [Parallelizing SUMMA](#parallelize-summa-model-runs)
+- [Summarize multiple SUMMA output logs](#summarize-parallel-summa-runs-log-files)
 - [Merge parallelized SUMMA outputs](#merge-multiple-summa-outputs-into-a-single-file)
 - [Parallelizing mizuRoute](#parallelize-mizuroute-model-runs)
 
@@ -87,11 +88,15 @@ fi
 summa.exe -g $gruStart $gruCount -m /path/to/filemanager.txt 
 ```
 
+<br></br>
+### Summarize parallel SUMMA runs log files
+SUMMA produces log files for each set of GRUs when the GRUs are run in parallel with option `-g`. These files can be summarized into an easy-to-read overview by using the script `to be added` in the `summaWorkflow_public/0_tools` folder.
 
 
 <br></br>
 ### Merge multiple SUMMA outputs into a single file
 SUMMA runs split into multiple chunks with the `-g` argument results in multiple output files that each contain the simulations for a single chunk of GRUs. These output files can be merged into a single file by using the script `to be added` in the `summaWorkflow_public/0_tools` folder.
+
 
 <br></br>
 ### Parallelize mizuRoute model runs
