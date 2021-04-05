@@ -69,6 +69,3 @@ SUMMA runs split into multiple chunks with the `-g` argument results in multiple
 <br></br>
 ### Parallelize mizuRoute model runs
 `to be added`
-
-<br></br>
-[create an anchor](#some-markdown-heading)
