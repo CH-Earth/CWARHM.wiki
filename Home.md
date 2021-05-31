@@ -1,5 +1,5 @@
 ## Frequently asked questions
-Welcome to the summaWorkflow_public wiki! Here we outline some common questions and how to deal with them.
+Welcome to the summaWorkflow_public wiki! Here we outline some common questions and how to deal with them. For questions specific to the computational infrastructure available at the University of Saskatchewan, you can also look here: [[FAQ specific to University of Saskatchewan]].
 
 Content:
 - [Re-use data for different domain setup](#re-use-already-downloaded-forcing-or-parameter-data-for-a-new-domain)
